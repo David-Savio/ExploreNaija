@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ExploreNaija — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
+        
+        <div class="header-right">
+          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        </div>
+
+        <nav class="dropdown-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="more.html">Places</a>
+          <a href="suggestions.html">Suggest</a>
+          <a href="contact.html">Contact</a>
+          <a href="#" class="settings-link" onclick="event.preventDefault(); document.getElementById('settingsModal').classList.remove('hidden');">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="settings-modal hidden" id="settingsModal">
+      <div class="settings-content">
+        <button class="settings-close" aria-label="Close settings">✕</button>
+        <h3>Settings</h3>
+        <div class="settings-item">
+          <label>Theme</label>
+          <div class="theme-buttons">
+            <button class="theme-btn light-theme-btn" data-theme="light">☀️ Light</button>
+            <button class="theme-btn dark-theme-btn" data-theme="dark">🌙 Dark</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Discover Nigeria — One Place at a Time</h1>
+            <p class="lead">From coastal beaches to rolling hills and vibrant city markets — ExploreNaija curates memorable destinations, travel tips and real visitor reviews so you can plan the perfect trip.</p>
+
+            <form id="quickSearch" class="search-form">
+              <input type="search" name="q" placeholder="Search destinations, cities, or activities" aria-label="Search" />
+              <button class="btn" type="submit">Search</button>
+            </form>
+
+            <p class="muted">Top picks, curated guides, and local suggestions to help you travel confidently.</p>
+          </div>
+          <div class="hero-media">
+            <img src="images/hero.jpg" alt="Scenic view of Nigeria" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <h2>Top 10 Must-Visit Places</h2>
+        <p class="muted">Hand-picked attractions across Nigeria, rated and described by visitors.</p>
+        <div class="grid attractions-grid" data-limit="10">
+          <!-- JS will render top 10 here -->
+        </div>
+      </section>
+
+      <section class="section container highlights">
+        <div class="col">
+          <h3>Trusted travel guides</h3>
+          <p class="muted dark">Actionable tips for safety, best seasons to visit, and must-see local experiences.</p>
+        </div>
+        <div class="col">
+          <h3>Local recommendations</h3>
+          <p class="muted dark">Discover hidden gems recommended by locals and seasoned travelers.</p>
+        </div>
+        <div class="col">
+          <h3>Plan with confidence</h3>
+          <p class="muted dark">Save favourites, compare places, and prepare an itinerary in minutes.</p>
+        </div>
+      </section>
+
+      <section class="section container newsletter">
+        <h3>Get curated travel ideas</h3>
+        <p class="muted">Join our newsletter for monthly guides, seasonal highlights and exclusive tips.</p>
+        <form class="subscribe-form">
+          <input type="email" name="email" placeholder="Your email address" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">&copy; <span id="year">2025</span> ExploreNaija</div>
+        <div class="footer-links">
+          <a href="more.html" class="btn muted-btn">View More Places</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "b1f9a8d2-3c4a-4e2a-9d9a-1a2b3c4d5e6f",
+    "name": "Olumo Rock",
+    "location": "Abeokuta, Ogun",
+    "description": "Historic granite rock with panoramic views and stair climbs to lookout points.",
+    "image": "/images/olumo-rock.svg",
+    "rating": 4.6
+  },
+  {
+    "id": "c2e8b7a1-4d5f-6a7b-8c9d-0e1f2a3b4c5d",
+    "name": "Yankari Game Reserve",
+    "location": "Bauchi",
+    "description": "Large wildlife reserve with hot springs and guided game drives.",
+    "image": "/images/yankari-game-reserve.svg",
+    "rating": 4.5
+  },
+  {
+    "id": "d3f7c6b5-8e9f-0a1b-2c3d-4e5f6a7b8c9d",
+    "name": "Nike Art Gallery",
+    "location": "Lagos",
+    "description": "Vibrant art gallery showcasing contemporary and traditional Nigerian art.",
+    "image": "/images/nike-art-gallery.svg",
+    "rating": 4.3
+  },
+  {
+    "id": "e4a6b5c4-9d0e-1f2a-3b4c-5d6e7f8a9b0c",
+    "name": "Obudu Mountain Resort",
+    "location": "Cross River",
+    "description": "Scenic mountain resort with cable car, temperate climate and panoramic views.",
+    "image": "/images/obudu-mountain-resort.svg",
+    "rating": 4.7
+  },
+  {
+    "id": "f5b4c3d2-0e1f-2a3b-4c5d-6e7f8a9b0c1d",
+    "name": "Zuma Rock",
+    "location": "Gwagwalada, Abuja",
+    "description": "Iconic natural monolith often called the 'Gateway to Abuja'. Great for photos and short hikes.",
+    "image": "/images/zuma-rock.svg",
+    "rating": 4.2
+  },
+  {
+    "id": "a6c5b4d3-1e2f-3a4b-5c6d-7e8f9a0b1c2d",
+    "name": "Awhum Waterfall & Cave",
+    "location": "Enugu",
+    "description": "Tall waterfall with a nearby cave; peaceful spot for nature walks and photography.",
+    "image": "/images/awhum-waterfall-and-cave.svg",
+    "rating": 4.4
+  },
+  {
+    "id": "b7d6c5e4-2f3a-4b5c-6d7e-8f9a0b1c2d3e",
+    "name": "Erin-Ijesha (Olumirin) Waterfall",
+    "location": "Osun",
+    "description": "Multi-tiered waterfall with crystal-clear pools and scenic hiking routes.",
+    "image": "/images/erin-ijesha-waterfall.svg",
+    "rating": 4.5
+  },
+  {
+    "id": "c8e7d6f5-3a4b-5c6d-7e8f-9a0b1c2d3e4f",
+    "name": "Tarkwa Bay Beach",
+    "location": "Lagos",
+    "description": "Calm sheltered beach accessible by boat — popular for swimming and relaxation.",
+    "image": "/images/tarkwa-bay-beach.svg",
+    "rating": 4.1
+  },
+  {
+    "id": "d9f8e7c6-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+    "name": "Ogbunike Caves",
+    "location": "Anambra",
+    "description": "Ancient karst cave system with cultural significance and guided tours available.",
+    "image": "/images/ogbunike-caves.svg",
+    "rating": 4.3
+  },
+  {
+    "id": "e0a9f8b7-5c6d-7e8f-9a0b-1c2d3e4f5a6b",
+    "name": "Idanre Hills",
+    "location": "Ondo",
+    "description": "Dramatic hills with ancient settlements, panoramic views and historic sites.",
+    "image": "/images/idanre-hills.svg",
+    "rating": 4.6
+  }
+]
