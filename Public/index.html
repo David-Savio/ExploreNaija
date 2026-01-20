@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ExploreNaija — Home</title>
     <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
   </head>
   <body>
     <div class="site">
       <header class="site-header">
         <div class="container header-inner">
-          <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
+          <a href="index.html" class="logo"
+            ><i class="fas fa-globe"></i> <span>ExploreNaija</span></a
+          >
 
           <div class="header-right">
             <button
@@ -18,7 +24,7 @@
               aria-label="Toggle navigation"
               aria-expanded="false"
             >
-              ☰
+              <i class="fas fa-bars"></i>
             </button>
           </div>
 
@@ -28,38 +34,36 @@
             <a href="more.html">Places</a>
             <a href="suggestions.html">Suggest</a>
             <a href="contact.html">Contact</a>
-            <a
-              href="#"
-              class="settings-link"
-              onclick="
-                event.preventDefault();
-                document
-                  .getElementById('settingsModal')
-                  .classList.remove('hidden');
-              "
-              >Settings</a
-            >
+            <a href="login.html" id="authLink">Login</a>
+            <div class="settings-menu-container">
+              <a href="settings.html" class="settings-menu-trigger" aria-expanded="false">
+                Settings ▾
+              </a>
+              <div class="settings-dropdown">
+                <div class="settings-group">
+                  <div class="settings-label">Theme</div>
+                  <div class="theme-options">
+                    <button
+                      class="theme-btn-small"
+                      data-theme="light"
+                      title="Light Mode"
+                    >
+                      <i class="fas fa-sun"></i>
+                    </button>
+                    <button
+                      class="theme-btn-small"
+                      data-theme="dark"
+                      title="Dark Mode"
+                    >
+                      <i class="fas fa-moon"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </nav>
         </div>
       </header>
-
-      <div class="settings-modal hidden" id="settingsModal">
-        <div class="settings-content">
-          <button class="settings-close" aria-label="Close settings">✕</button>
-          <h3>Settings</h3>
-          <div class="settings-item">
-            <label>Theme</label>
-            <div class="theme-buttons">
-              <button class="theme-btn light-theme-btn" data-theme="light">
-                ☀️ Light
-              </button>
-              <button class="theme-btn dark-theme-btn" data-theme="dark">
-                🌙 Dark
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <main>
         <section class="hero">

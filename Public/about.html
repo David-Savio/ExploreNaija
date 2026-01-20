@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>About — ExploreNaija</title>
     <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,7 +20,9 @@
     <div class="site">
       <header class="site-header">
         <div class="container header-inner">
-          <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
+          <a href="index.html" class="logo"
+            ><i class="fas fa-globe"></i> <span>ExploreNaija</span></a
+          >
 
           <div class="header-right">
             <button
@@ -24,7 +30,7 @@
               aria-label="Toggle navigation"
               aria-expanded="false"
             >
-              ☰
+              <i class="fas fa-bars"></i>
             </button>
           </div>
 
@@ -34,38 +40,36 @@
             <a href="more.html">Places</a>
             <a href="suggestions.html">Suggest</a>
             <a href="contact.html">Contact</a>
-            <a
-              href="#"
-              class="settings-link"
-              onclick="
-                event.preventDefault();
-                document
-                  .getElementById('settingsModal')
-                  .classList.remove('hidden');
-              "
-              >Settings</a
-            >
+            <a href="login.html" id="authLink">Login</a>
+            <div class="settings-menu-container">
+              <a href="settings.html" class="settings-menu-trigger" aria-expanded="false">
+                Settings ▾
+              </a>
+              <div class="settings-dropdown">
+                <div class="settings-group">
+                  <div class="settings-label">Theme</div>
+                  <div class="theme-options">
+                    <button
+                      class="theme-btn-small"
+                      data-theme="light"
+                      title="Light Mode"
+                    >
+                      <i class="fas fa-sun"></i>
+                    </button>
+                    <button
+                      class="theme-btn-small"
+                      data-theme="dark"
+                      title="Dark Mode"
+                    >
+                      <i class="fas fa-moon"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </nav>
         </div>
       </header>
-
-      <div class="settings-modal hidden" id="settingsModal">
-        <div class="settings-content">
-          <button class="settings-close" aria-label="Close settings">✕</button>
-          <h3>Settings</h3>
-          <div class="settings-item">
-            <label>Theme</label>
-            <div class="theme-buttons">
-              <button class="theme-btn light-theme-btn" data-theme="light">
-                ☀️ Light
-              </button>
-              <button class="theme-btn dark-theme-btn" data-theme="dark">
-                🌙 Dark
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <main class="container">
         <section class="about-hero">
@@ -113,7 +117,7 @@
           <h2 class="values-title">Core Values</h2>
           <div class="highlights">
             <div class="col">
-              <h3>🌍 Authenticity</h3>
+              <h3><i class="fas fa-globe"></i> Authenticity</h3>
               <p class="muted">
                 We are committed to showcasing the real Nigeria. Our content is
                 verified, accurate, and respectful of local cultures and
@@ -121,7 +125,7 @@
               </p>
             </div>
             <div class="col">
-              <h3>📸 Quality</h3>
+              <h3><i class="fas fa-camera"></i> Quality</h3>
               <p class="muted">
                 We believe in the power of visuals. We strive to provide
                 high-resolution galleries that truly capture the essence of each
@@ -129,7 +133,7 @@
               </p>
             </div>
             <div class="col">
-              <h3>🤝 Community</h3>
+              <h3><i class="fas fa-handshake"></i> Community</h3>
               <p class="muted">
                 Tourism is built on people. We foster a community of explorers
                 who share experiences, tips, and reviews to help others.
@@ -155,15 +159,15 @@
             </p>
             <ul class="about-list">
               <li>
-                <span>✓</span>
+                <span><i class="fas fa-check"></i></span>
                 <span>Curated list of top-rated destinations.</span>
               </li>
               <li>
-                <span>✓</span>
+                <span><i class="fas fa-check"></i></span>
                 <span>Up-to-date location and safety information.</span>
               </li>
               <li>
-                <span>✓</span>
+                <span><i class="fas fa-check"></i></span>
                 <span>Direct feedback channels for travelers.</span>
               </li>
             </ul>
@@ -173,7 +177,7 @@
         <section class="founder-card">
           <!-- Placeholder image that generates initials if file is missing -->
           <img
-            src="/images/founder.jpg"
+            src="/images/founder.jpeg"
             alt="Attamah Gideon Chinecherem"
             class="founder-img"
             onerror="

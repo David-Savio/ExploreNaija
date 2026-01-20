@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register — ExploreNaija</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="site">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="logo"
+            ><i class="fas fa-globe"></i> <span>ExploreNaija</span></a
+          >
+          <div class="header-right">
+            <button class="nav-toggle" aria-label="Toggle navigation">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+          <nav class="dropdown-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="more.html">Places</a>
+            <a href="suggestions.html">Suggest</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" id="authLink">Login</a>
+            <div class="settings-menu-container">
+              <a
+                href="settings.html"
+                class="settings-menu-trigger"
+                aria-expanded="false"
+              >
+                Settings ▾
+              </a>
+              <div class="settings-dropdown">
+                <div class="settings-group">
+                  <div class="settings-label">Theme</div>
+                  <div class="theme-options">
+                    <button
+                      class="theme-btn-small"
+                      title="theme-btn-small"
+                      data-theme="light"
+                    >
+                      <i class="fas fa-sun"></i>
+                    </button>
+                    <button
+                      class="theme-btn-small"
+                      title="theme-btn-small"
+                      data-theme="dark"
+                    >
+                      <i class="fas fa-moon"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container auth-section">
+        <div class="auth-box">
+          <div class="section-header">
+            <h1>Create Account</h1>
+            <p class="muted">Join our community of explorers.</p>
+          </div>
+          <form id="registerForm" class="contact-card form">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                name="name"
+                class="input"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                class="input"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  name="password"
+                  class="input"
+                  placeholder="••••••••"
+                  required
+                />
+                <button type="button" title="password-toggle" class="password-toggle">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn" style="width: 100%">
+              Register
+            </button> 
+          </form>
+          <div class="auth-footer">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            &copy; <span id="year">2025</span> ExploreNaija
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

@@ -220,7 +220,7 @@ function showImageGallery(placeName, images) {
     const icon = document.createElement("div");
     icon.style.fontSize = "48px";
     icon.style.marginBottom = "16px";
-    icon.textContent = "📷";
+    icon.innerHTML = '<i class="fas fa-camera"></i>';
 
     const title = document.createElement("h3");
     title.className = "gallery-title";
@@ -261,7 +261,7 @@ function showImageGallery(placeName, images) {
 
   const close = document.createElement("button");
   close.className = "gallery-close";
-  close.innerHTML = "✕";
+  close.innerHTML = '<i class="fas fa-times"></i>';
   close.setAttribute("aria-label", "Close gallery");
   close.addEventListener("click", () => modal.remove());
 
@@ -341,10 +341,54 @@ function openLightbox(url, alt) {
   const overlay = document.createElement("div");
   overlay.className = "lightbox-overlay";
 
+  const spinner = document.createElement("div");
+  spinner.className = "lightbox-spinner";
+  spinner.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+  overlay.appendChild(spinner);
+
+  const downloadBtn = document.createElement("a");
+  downloadBtn.className = "lightbox-download-btn";
+  downloadBtn.href = url;
+  downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
+  downloadBtn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    try {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      let ext = "jpg";
+      if (blob.type === "image/png") ext = "png";
+      else if (blob.type === "image/webp") ext = "webp";
+      link.download = (alt || "image").replace(/[^a-z0-9]/gi, "_") + "." + ext;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      window.open(url, "_blank");
+    }
+  });
+  overlay.appendChild(downloadBtn);
+
   const img = document.createElement("img");
-  img.src = url;
   img.alt = alt || "Full size image";
   img.className = "lightbox-img";
+  img.style.opacity = "0";
+  img.style.transition = "opacity 0.3s ease";
+
+  img.onload = () => {
+    spinner.remove();
+    img.style.opacity = "1";
+  };
+
+  img.onerror = () => {
+    spinner.remove();
+  };
+
+  img.src = url;
 
   overlay.appendChild(img);
   document.body.appendChild(overlay);
@@ -391,7 +435,10 @@ async function handleImageClick(event, placeName) {
 
 function renderStars(rating) {
   const full = Math.round(rating);
-  return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+  let stars = "";
+  for (let i = 0; i < full; i++) stars += '<i class="fas fa-star"></i>';
+  for (let i = full; i < 5; i++) stars += '<i class="far fa-star"></i>';
+  return stars;
 }
 
 function escapeHtml(text) {
@@ -455,7 +502,277 @@ function renderGrid(container, list, limit) {
   items.forEach((i) => container.appendChild(createCard(i)));
 }
 
+// Helper for modern popups
+function showModal(title, message, isError = false, callback = null) {
+  const existing = document.getElementById("global-modal");
+  if (existing) existing.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "global-modal";
+  modal.className = "settings-modal";
+
+  const content = document.createElement("div");
+  content.className = "settings-content text-center";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "settings-close";
+  closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+  closeBtn.onclick = () => {
+    modal.remove();
+    if (callback) callback();
+  };
+
+  const icon = document.createElement("div");
+  icon.className = "thank-you-icon";
+  const iconClass = isError
+    ? "fa-exclamation-triangle"
+    : title === "Login Required"
+      ? "fa-lock"
+      : "fa-check-circle";
+  icon.innerHTML = `<i class="fas ${iconClass}"></i>`;
+
+  const h3 = document.createElement("h3");
+  h3.textContent = title;
+
+  const p = document.createElement("p");
+  p.className = "muted mb-24";
+  p.textContent = message;
+
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.textContent = isError ? "Close" : "Continue";
+  btn.onclick = () => {
+    modal.remove();
+    if (callback) callback();
+  };
+
+  content.appendChild(closeBtn);
+  content.appendChild(icon);
+  content.appendChild(h3);
+  content.appendChild(p);
+  content.appendChild(btn);
+  modal.appendChild(content);
+  document.body.appendChild(modal);
+
+  modal.onclick = (e) => {
+    if (e.target === modal) {
+      modal.remove();
+      if (callback) callback();
+    }
+  };
+}
+
+// Helper for confirmation modal
+function showConfirm(title, message, onConfirm) {
+  const existing = document.getElementById("global-modal");
+  if (existing) existing.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "global-modal";
+  modal.className = "settings-modal";
+
+  const content = document.createElement("div");
+  content.className = "settings-content text-center";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "settings-close";
+  closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+  closeBtn.onclick = () => modal.remove();
+
+  const icon = document.createElement("div");
+  icon.className = "thank-you-icon";
+  icon.innerHTML = '<i class="fas fa-question-circle"></i>';
+
+  const h3 = document.createElement("h3");
+  h3.textContent = title;
+
+  const p = document.createElement("p");
+  p.className = "muted mb-24";
+  p.textContent = message;
+
+  const btnContainer = document.createElement("div");
+  btnContainer.style.display = "flex";
+  btnContainer.style.gap = "12px";
+  btnContainer.style.justifyContent = "center";
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.className = "btn muted-btn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.onclick = () => modal.remove();
+
+  const confirmBtn = document.createElement("button");
+  confirmBtn.className = "btn";
+  confirmBtn.textContent = "Proceed";
+  confirmBtn.onclick = () => {
+    modal.remove();
+    onConfirm();
+  };
+
+  btnContainer.appendChild(cancelBtn);
+  btnContainer.appendChild(confirmBtn);
+
+  content.appendChild(closeBtn);
+  content.appendChild(icon);
+  content.appendChild(h3);
+  content.appendChild(p);
+  content.appendChild(btnContainer);
+  modal.appendChild(content);
+  document.body.appendChild(modal);
+
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.remove();
+  };
+}
+
+// Helper for form modal (Account Settings)
+function showFormModal(title, fields, submitLabel, onSubmit) {
+  const existing = document.getElementById("global-modal");
+  if (existing) existing.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "global-modal";
+  modal.className = "settings-modal";
+
+  const content = document.createElement("div");
+  content.className = "settings-content";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "settings-close";
+  closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+  closeBtn.onclick = () => modal.remove();
+
+  const h3 = document.createElement("h3");
+  h3.textContent = title;
+  h3.style.textAlign = "center";
+
+  const form = document.createElement("form");
+  form.className = "form";
+  form.style.marginTop = "20px";
+
+  fields.forEach((field) => {
+    const group = document.createElement("div");
+    group.className = "form-group";
+    const label = document.createElement("label");
+    label.className = "form-label";
+    label.textContent = field.label;
+
+    if (field.type === "password") {
+      const wrapper = document.createElement("div");
+      wrapper.className = "password-wrapper";
+
+      const input = document.createElement("input");
+      input.className = "input";
+      input.type = "password";
+      input.name = field.name;
+      input.placeholder = field.placeholder || "";
+      if (field.required) input.required = true;
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "password-toggle";
+      toggle.innerHTML = '<i class="fas fa-eye"></i>';
+      toggle.onclick = () => {
+        const type = input.type === "password" ? "text" : "password";
+        input.type = type;
+        toggle.innerHTML =
+          type === "password"
+            ? '<i class="fas fa-eye"></i>'
+            : '<i class="fas fa-eye-slash"></i>';
+      };
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(toggle);
+      group.appendChild(label);
+      group.appendChild(wrapper);
+    } else {
+      const input = document.createElement("input");
+      input.className = "input";
+      input.type = field.type || "text";
+      input.name = field.name;
+      input.placeholder = field.placeholder || "";
+      if (field.required) input.required = true;
+      if (field.value) input.value = field.value;
+      group.appendChild(label);
+      group.appendChild(input);
+    }
+    group.appendChild(label);
+    form.appendChild(group);
+  });
+
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "submit";
+  submitBtn.className = "btn";
+  submitBtn.style.width = "100%";
+  submitBtn.textContent = submitLabel;
+
+  form.appendChild(submitBtn);
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    onSubmit(new FormData(form), modal);
+  };
+
+  content.appendChild(closeBtn);
+  content.appendChild(h3);
+  content.appendChild(form);
+  modal.appendChild(content);
+  document.body.appendChild(modal);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  // Auth Protection Logic
+  const authUser = JSON.parse(
+    localStorage.getItem("explorenaija_user") || "null",
+  );
+  const pageName = window.location.pathname.split("/").pop();
+  const restrictedPages = ["suggestions.html", "more.html", "contact.html"];
+
+  if (restrictedPages.includes(pageName) && !authUser) {
+    window.location.href = `login.html?returnUrl=${encodeURIComponent(pageName)}`;
+    return;
+  } else if (!authUser) {
+    const settingsMenu = document.querySelector(".settings-menu-container");
+    if (settingsMenu) settingsMenu.style.display = "none";
+  }
+
+  // Password visibility toggles for static forms (Login/Register)
+  document.querySelectorAll(".password-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = btn.previousElementSibling;
+      if (input) {
+        const type = input.type === "password" ? "text" : "password";
+        input.type = type;
+        btn.innerHTML =
+          type === "password"
+            ? '<i class="fas fa-eye"></i>'
+            : '<i class="fas fa-eye-slash"></i>';
+      }
+    });
+  });
+
+  // Intercept navigation to restricted pages for smoother UX
+  if (!authUser) {
+    document.body.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("javascript:"))
+        return;
+
+      const targetPage = href.split("/").pop().split("?")[0];
+      if (restrictedPages.includes(targetPage)) {
+        e.preventDefault();
+        showModal(
+          "Login Required",
+          "Please log in to access this section.",
+          false,
+          () => {
+            window.location.href = `login.html?returnUrl=${encodeURIComponent(targetPage)}`;
+          },
+        );
+      }
+    });
+  }
+
   // IntersectionObserver to reveal elements when visible
   const observer = new IntersectionObserver(
     (entries) => {
@@ -496,24 +813,37 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Settings modal toggle
-  const settingsModal = document.getElementById("settingsModal");
-  const settingsClose = document.querySelector(".settings-close");
+  // Settings Dropdown Logic
+  const settingsTrigger = document.querySelector(".settings-menu-trigger");
+  const settingsDropdown = document.querySelector(".settings-dropdown");
 
-  if (settingsClose && settingsModal) {
-    settingsClose.addEventListener("click", () => {
-      settingsModal.classList.add("hidden");
+  if (settingsTrigger && settingsDropdown) {
+    settingsTrigger.addEventListener("click", (e) => {
+      if (window.innerWidth > 980) {
+        e.preventDefault();
+        e.stopPropagation();
+        const isExpanded =
+          settingsTrigger.getAttribute("aria-expanded") === "true";
+        settingsTrigger.setAttribute("aria-expanded", !isExpanded);
+        settingsDropdown.classList.toggle("active");
+      }
     });
-  }
 
-  if (settingsModal) {
-    settingsModal.addEventListener("click", (e) => {
-      if (e.target === settingsModal) settingsModal.classList.add("hidden");
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (
+        window.innerWidth > 980 &&
+        !settingsTrigger.contains(e.target) &&
+        !settingsDropdown.contains(e.target)
+      ) {
+        settingsDropdown.classList.remove("active");
+        settingsTrigger.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
   // Theme toggle with buttons in settings
-  const themeButtons = document.querySelectorAll(".theme-btn");
+  const themeButtons = document.querySelectorAll(".theme-btn-small");
   function getTheme() {
     return (
       localStorage.getItem("explorenaija-theme") ||
@@ -671,6 +1001,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (contactForm) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
       const data = {
         name: contactForm.name.value,
         email: contactForm.email.value,
@@ -691,7 +1027,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         contactForm.appendChild(div);
         contactForm.reset();
       } catch (err) {
-        alert("Failed to submit. Try again.");
+        showModal("Error", "Failed to submit. Try again.", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     });
   }
@@ -701,6 +1040,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (suggestionsForm) {
     suggestionsForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const submitBtn = suggestionsForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
       const data = {
         name: suggestionsForm.name.value,
         email: suggestionsForm.email.value,
@@ -714,31 +1059,337 @@ document.addEventListener("DOMContentLoaded", async () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
-        const json = await r.json();
-        suggestionsForm.querySelector(".response")?.remove();
-        const div = document.createElement("div");
-        div.className = "response success";
-        div.textContent = json.message || "Submitted";
-        suggestionsForm.appendChild(div);
-        suggestionsForm.reset();
+
+        if (r.ok) {
+          const modal = document.getElementById("thankYouModal");
+          if (modal) {
+            modal.classList.remove("hidden");
+          } else {
+            showModal(
+              "Success",
+              "Thank you! Your suggestion has been received.",
+            );
+          }
+          suggestionsForm.reset();
+        } else {
+          throw new Error("Submission failed");
+        }
       } catch (err) {
-        alert("Failed to submit. Try again.");
+        showModal("Error", "Failed to submit. Please try again.", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     });
   }
 
-  // Newsletter subscribe small handler (no backend)
-  const subscribe = document.querySelector(".subscribe-form");
-  if (subscribe)
-    subscribe.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const msg = document.createElement("div");
-      msg.className = "response success";
-      msg.textContent = "Thanks — check your inbox!";
-      subscribe.appendChild(msg);
-      subscribe.reset();
-      setTimeout(() => msg.remove(), 4000);
+  // Thank You Modal Logic
+  const thankYouModal = document.getElementById("thankYouModal");
+  if (thankYouModal) {
+    const closeBtns = thankYouModal.querySelectorAll(".close-thank-you");
+    closeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        thankYouModal.classList.add("hidden");
+      });
     });
+
+    thankYouModal.addEventListener("click", (e) => {
+      if (e.target === thankYouModal) thankYouModal.classList.add("hidden");
+    });
+  }
+
+  // Newsletter subscribe handler
+  const subscribe = document.querySelector(".subscribe-form");
+  if (subscribe) {
+    subscribe.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = subscribe.querySelector("button");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Subscribing...";
+
+      const emailInput = subscribe.querySelector('input[name="email"]');
+      const email = emailInput ? emailInput.value : "";
+
+      try {
+        const res = await fetch("/api/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showModal("Success", data.message || "Thanks — check your inbox!", false);
+          subscribe.reset();
+        } else {
+          showModal("Error", data.message || "Subscription failed", true);
+        }
+      } catch (err) {
+        showModal("Error", "An error occurred. Please try again.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+  }
+
+  // Auth State Handling
+  const authLink = document.getElementById("authLink");
+  const user = JSON.parse(localStorage.getItem("explorenaija_user") || "null");
+  const settingsPageContainer = document.getElementById("settings-page-container");
+
+  // Show welcome message if pending
+  if (user && localStorage.getItem("explorenaija_welcome_pending")) {
+    localStorage.removeItem("explorenaija_welcome_pending");
+    showModal("Welcome Back", `Welcome back, ${user.name}! Ready to explore?`);
+  }
+
+  if (user) {
+    // Hide login link in navbar
+    if (authLink) authLink.style.display = "none";
+
+    // Define targets for settings injection (Dropdown and/or Settings Page)
+    const targets = [];
+    if (settingsDropdown) targets.push(settingsDropdown);
+    if (settingsPageContainer) targets.push(settingsPageContainer);
+
+    targets.forEach((target) => {
+      const accountGroup = document.createElement("div");
+      accountGroup.className = "settings-group";
+      accountGroup.style.marginTop = "12px";
+      accountGroup.innerHTML = `<div class="settings-label">Account Settings</div>`;
+
+      // Change Username Button
+      const usernameBtn = document.createElement("button");
+      usernameBtn.className = "settings-btn";
+      usernameBtn.innerHTML =
+        '<i class="fas fa-user-edit" style="margin-right:8px"></i> Change Username';
+      usernameBtn.onclick = () => {
+        showFormModal(
+          "Change Username",
+          [
+            {
+              name: "name",
+              label: "New Username",
+              value: user.name,
+              required: true,
+            },
+          ],
+          "Update Profile",
+          async (formData, modal) => {
+            const token = localStorage.getItem("explorenaija_token");
+            try {
+              const res = await fetch("/api/auth/profile", {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ name: formData.get("name") }),
+              });
+              const data = await res.json();
+              if (res.ok) {
+                localStorage.setItem(
+                  "explorenaija_user",
+                  JSON.stringify(data.user),
+                );
+                modal.remove();
+                showModal("Success", "Username updated successfully!");
+              } else {
+                showModal("Error", data.message, true);
+              }
+            } catch (err) {
+              showModal("Error", "Failed to update profile", true);
+            }
+          },
+        );
+      };
+
+      // Change Password Button
+      const passwordBtn = document.createElement("button");
+      passwordBtn.className = "settings-btn";
+      passwordBtn.innerHTML =
+        '<i class="fas fa-key"></i> Change Password';
+      passwordBtn.onclick = () => {
+        showFormModal(
+          "Change Password",
+          [
+            {
+              name: "currentPassword",
+              label: "Current Password",
+              type: "password",
+              required: true,
+            },
+            {
+              name: "newPassword",
+              label: "New Password",
+              type: "password",
+              required: true,
+            },
+          ],
+          "Update Password",
+          async (formData, modal) => {
+            const token = localStorage.getItem("explorenaija_token");
+            try {
+              const res = await fetch("/api/auth/password", {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                  currentPassword: formData.get("currentPassword"),
+                  newPassword: formData.get("newPassword"),
+                }),
+              });
+              const data = await res.json();
+              if (res.ok) {
+                modal.remove();
+                showModal(
+                  "Success",
+                  "Password updated successfully! Please login again.",
+                  false,
+                  () => {
+                    localStorage.removeItem("explorenaija_user");
+                    localStorage.removeItem("explorenaija_token");
+                    window.location.href = "login.html";
+                  },
+                );
+              } else {
+                showModal("Error", data.message, true);
+              }
+            } catch (err) {
+              showModal("Error", "Failed to update password", true);
+            }
+          },
+        );
+      };
+
+      // Delete Account Button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "settings-btn";
+      deleteBtn.style.color = "#ef4444";
+      deleteBtn.innerHTML =
+        '<i class="fas fa-trash-alt"></i> Delete Account';
+      deleteBtn.onclick = () => {
+        showConfirm(
+          "Delete Account",
+          "Are you sure? This action cannot be undone.",
+          async () => {
+            const token = localStorage.getItem("explorenaija_token");
+            try {
+              const res = await fetch("/api/auth/account", {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+              });
+              if (res.ok) {
+                localStorage.removeItem("explorenaija_user");
+                localStorage.removeItem("explorenaija_token");
+                window.location.href = "index.html";
+              } else {
+                showModal("Error", "Failed to delete account", true);
+              }
+            } catch (err) {
+              showModal("Error", "An error occurred", true);
+            }
+          },
+        );
+      };
+
+      accountGroup.appendChild(usernameBtn);
+      accountGroup.appendChild(passwordBtn);
+      accountGroup.appendChild(deleteBtn);
+      target.appendChild(accountGroup);
+
+      // Add logout button
+      const logoutBtn = document.createElement("button");
+      logoutBtn.textContent = "Logout";
+      logoutBtn.className = "settings-logout-btn";
+      logoutBtn.addEventListener("click", () => {
+        showConfirm("Logout", "Are you sure you want to logout?", () => {
+          localStorage.removeItem("explorenaija_user");
+          localStorage.removeItem("explorenaija_token");
+          window.location.href = "index.html";
+        });
+      });
+      target.appendChild(logoutBtn);
+    });
+  }
+
+  // Login Form
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = loginForm.querySelector("button");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Logging in...";
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: loginForm.email.value,
+            password: loginForm.password.value,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem("explorenaija_token", data.token);
+          localStorage.setItem("explorenaija_user", JSON.stringify(data.user));
+          localStorage.setItem("explorenaija_welcome_pending", "true");
+
+          const params = new URLSearchParams(window.location.search);
+          const returnUrl = params.get("returnUrl");
+          window.location.href = returnUrl || "index.html";
+        } else {
+          showModal("Login Failed", data.message || "Login failed", true);
+        }
+      } catch (err) {
+        showModal("Error", "An error occurred. Please try again.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+  }
+
+  // Register Form
+  const registerForm = document.getElementById("registerForm");
+  if (registerForm) {
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: registerForm.name.value,
+        email: registerForm.email.value,
+        password: registerForm.password.value,
+      };
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        showModal(
+          "Success",
+          "Registration successful! Please login.",
+          false,
+          () => {
+            window.location.href = "login.html";
+          },
+        );
+      } else {
+        showModal(
+          "Registration Failed",
+          json.message || "Registration failed",
+          true,
+        );
+      }
+    });
+  }
 
   // Observe any initial reveal elements (like in attractions-grid)
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));

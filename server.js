@@ -10,6 +10,9 @@ import { createApi } from "unsplash-js";
 import mongoose from "mongoose";
 import urlModule from "url";
 import { fileURLToPath } from "url";
+import nodemailer from "nodemailer";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,6 +66,33 @@ const suggestionSchema = new mongoose.Schema({
   created: { type: Date, default: Date.now },
 });
 const Suggestion = mongoose.model("Suggestion", suggestionSchema);
+
+const userSchema = new mongoose.Schema({
+  id: String,
+  name: String,
+  email: { type: String, unique: true, required: true },
+  password: { type: String, required: true },
+  created: { type: Date, default: Date.now },
+});
+const User = mongoose.model("User", userSchema);
+
+// Explicitly serve settings.html to ensure it is accessible
+app.get("/settings.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "Public", "settings.html"));
+});
+
+// Helper to create email transporter with sanitized credentials
+const createTransporter = () => {
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) return null;
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      // Fix: Remove spaces from App Password if copied directly from Google
+      pass: process.env.EMAIL_PASS.replace(/\s+/g, ""),
+    },
+  });
+};
 
 // API: GET /api/attractions
 app.get("/api/attractions", async (req, res) => {
@@ -179,8 +209,26 @@ app.post("/api/contact", async (req, res) => {
       message,
       created: new Date().toISOString(),
     });
+
+    // Send email notification
+    const transporter = createTransporter();
+    if (transporter) {
+      await transporter.sendMail({
+        from: `"ExploreNaija Form" <${process.env.EMAIL_USER}>`,
+        to: process.env.ADMIN_EMAIL || process.env.EMAIL_USER, // Send to yourself
+        replyTo: email, // Allows you to reply directly to the sender
+        subject: `New Message from ${name}: ${subject || "No Subject"}`,
+        text: `You have received a new message.\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      });
+    } else {
+      console.warn(
+        "Email not sent: EMAIL_USER or EMAIL_PASS is missing in .env",
+      );
+    }
+
     res.json({ message: "Thank you — your message was received." });
   } catch (err) {
+    console.error("Contact form error:", err);
     res.status(500).json({ message: "Failed to save contact" });
   }
 });
@@ -201,9 +249,200 @@ app.post("/api/suggestions", async (req, res) => {
       suggestion,
       created: new Date().toISOString(),
     });
+
+    // Send email notification
+    const transporter = createTransporter();
+    if (transporter) {
+      await transporter.sendMail({
+        from: `"ExploreNaija Suggestions" <${process.env.EMAIL_USER}>`,
+        to: process.env.ADMIN_EMAIL || process.env.EMAIL_USER,
+        replyTo: email || process.env.EMAIL_USER,
+        subject: `New Place Suggestion: ${placeName}`,
+        text: `New suggestion received.\n\nPlace: ${placeName}\nLocation: ${location}\nSubmitted by: ${name || "Anonymous"} (${email || "No email"})\n\nDetails:\n${suggestion}`,
+      });
+    } else {
+      console.warn(
+        "Email not sent: EMAIL_USER or EMAIL_PASS is missing in .env",
+      );
+    }
+
     res.json({ message: "Thanks — suggestion received. We will review it." });
   } catch (err) {
     res.status(500).json({ message: "Failed to save suggestion" });
+  }
+});
+
+// API: POST /api/newsletter
+app.post("/api/newsletter", async (req, res) => {
+  const { email } = req.body || {};
+  if (!email) return res.status(400).json({ message: "Email is required" });
+
+  // Basic email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ message: "Invalid email address" });
+  }
+
+  try {
+    // Send email notification
+    const transporter = createTransporter();
+    if (transporter) {
+      await transporter.sendMail({
+        from: `"ExploreNaija" <${process.env.EMAIL_USER}>`,
+        to: email,
+        subject: "Welcome to ExploreNaija! 🌍",
+        text: `Hi there,\n\nThank you for subscribing to the ExploreNaija newsletter! You're now on the list to receive our monthly travel guides, hidden gems, and exclusive tips for exploring Nigeria.\n\nHappy exploring,\nThe ExploreNaija Team`,
+        html: `
+          <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #0e7728;">Welcome to ExploreNaija! 🌍</h2>
+            <p>Hi there,</p>
+            <p>Thank you for subscribing to our newsletter! You're now on the list to receive:</p>
+            <ul>
+              <li>Monthly travel guides</li>
+              <li>Hidden gems across Nigeria</li>
+              <li>Exclusive travel tips</li>
+            </ul>
+            <p>We can't wait to help you discover your next adventure.</p>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            <p style="font-size: 0.9em; color: #666;">Happy exploring,<br><strong>The ExploreNaija Team</strong></p>
+          </div>
+        `,
+      });
+    } else {
+      console.warn(
+        "Email not sent: EMAIL_USER or EMAIL_PASS is missing in .env",
+      );
+    }
+
+    res.json({ message: "Subscription successful! Please check your inbox." });
+  } catch (err) {
+    console.error("Newsletter subscription error:", err);
+    res.status(500).json({ message: "Failed to subscribe. Please try again later." });
+  }
+});
+
+// API: POST /api/auth/register
+app.post("/api/auth/register", async (req, res) => {
+  const { name, email, password } = req.body || {};
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  try {
+    const existing = await User.findOne({ email });
+    if (existing) {
+      return res.status(400).json({ message: "Email already registered" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await User.create({
+      id: uuidv4(),
+      name,
+      email,
+      password: hashedPassword,
+    });
+
+    res.json({ message: "Registration successful. Please login." });
+  } catch (err) {
+    res.status(500).json({ message: "Registration failed" });
+  }
+});
+
+// API: POST /api/auth/login
+app.post("/api/auth/login", async (req, res) => {
+  const { email, password } = req.body || {};
+  try {
+    const user = await User.findOne({ email });
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).json({ message: "Invalid email or password" });
+    }
+
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET || "secret", {
+      expiresIn: "1d",
+    });
+
+    res.json({ token, user: { name: user.name, email: user.email } });
+  } catch (err) {
+    res.status(500).json({ message: "Login failed" });
+  }
+});
+
+// Middleware to verify JWT
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
+  if (!token) return res.sendStatus(401);
+
+  jwt.verify(token, process.env.JWT_SECRET || "secret", (err, user) => {
+    if (err) return res.sendStatus(403);
+    req.user = user;
+    next();
+  });
+};
+
+// API: PUT /api/auth/profile (Change Username)
+app.put("/api/auth/profile", authenticateToken, async (req, res) => {
+  const { name } = req.body;
+  if (!name) return res.status(400).json({ message: "Name is required" });
+
+  try {
+    const user = await User.findOne({ id: req.user.id });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    user.name = name;
+    await user.save();
+    res.json({ message: "Profile updated successfully", user: { name: user.name, email: user.email } });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to update profile" });
+  }
+});
+
+// API: PUT /api/auth/password (Change Password)
+app.put("/api/auth/password", authenticateToken, async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  try {
+    const user = await User.findOne({ id: req.user.id });
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) return res.status(400).json({ message: "Incorrect current password" });
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    // Send email notification
+    const transporter = createTransporter();
+    if (transporter) {
+      try {
+        await transporter.sendMail({
+          from: `"ExploreNaija Security" <${process.env.EMAIL_USER}>`,
+          to: user.email,
+          subject: "Security Alert: Password Changed",
+          text: `Hello ${user.name},\n\nYour password for ExploreNaija was recently changed. If this was you, you can ignore this email. If you did not make this change, please contact support immediately.\n\nBest regards,\nExploreNaija Team`,
+        });
+      } catch (emailErr) {
+        console.error("Failed to send password change email:", emailErr);
+      }
+    }
+
+    res.json({ message: "Password updated successfully" });
+  } catch (err) {
+    console.error("Password update error:", err);
+    res.status(500).json({ message: "Failed to update password" });
+  }
+});
+
+// API: DELETE /api/auth/account (Delete Account)
+app.delete("/api/auth/account", authenticateToken, async (req, res) => {
+  try {
+    await User.deleteOne({ id: req.user.id });
+    res.json({ message: "Account deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to delete account" });
   }
 });
 
@@ -407,7 +646,8 @@ async function seedDatabase() {
         id: uuidv4(),
         name: "National Museum of Unity",
         location: "Enugu",
-        description: "Established to foster unity, housing diverse cultural artifacts from across Nigeria.",
+        description:
+          "Established to foster unity, housing diverse cultural artifacts from across Nigeria.",
         image: "/images/museum-unity.jpg",
         rating: 4.2,
       },
@@ -415,7 +655,8 @@ async function seedDatabase() {
         id: uuidv4(),
         name: "Matsirga Waterfalls",
         location: "Kaduna",
-        description: "A spectacular waterfall that drops 30 meters into a gorge.",
+        description:
+          "A spectacular waterfall that drops 30 meters into a gorge.",
         image: "/images/matsirga.jpg",
         rating: 4.4,
       },
@@ -432,7 +673,8 @@ async function seedDatabase() {
         id: uuidv4(),
         name: "Surame Cultural Landscape",
         location: "Sokoto",
-        description: "An ancient city with massive stone walls and palace ruins.",
+        description:
+          "An ancient city with massive stone walls and palace ruins.",
         image: "/images/surame.jpg",
         rating: 4.2,
       },
@@ -469,8 +711,14 @@ async function seedDatabase() {
     }
 
     // Force update ratings to ensure Zuma Rock appears on home page and Ibeno Beach in view more
-    await Attraction.updateOne({ name: "Zuma Rock" }, { $set: { rating: 4.7 } });
-    await Attraction.updateOne({ name: "Ibeno Beach" }, { $set: { rating: 4.2 } });
+    await Attraction.updateOne(
+      { name: "Zuma Rock" },
+      { $set: { rating: 4.7 } },
+    );
+    await Attraction.updateOne(
+      { name: "Ibeno Beach" },
+      { $set: { rating: 4.2 } },
+    );
 
     // Remove unwanted attractions entirely
     await Attraction.deleteMany({
@@ -705,6 +953,13 @@ async function startApp() {
     console.log("Connecting to MongoDB...");
     await mongoose.connect(MONGO_URI);
     console.log("✓ MongoDB connected");
+
+    // Check email config
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      console.log("✓ Email configuration detected");
+    } else {
+      console.warn("⚠ Email configuration missing (EMAIL_USER or EMAIL_PASS)");
+    }
 
     startServer(PORT);
 

@@ -1,74 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Suggestions — ExploreNaija</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div class="site">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
-        
-        <div class="header-right">
-          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Suggestions — ExploreNaija</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="site">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="logo"
+            ><i class="fas fa-globe"></i> <span>ExploreNaija</span></a
+          >
+
+          <div class="header-right">
+            <button
+              class="nav-toggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+
+          <nav class="dropdown-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="more.html">Places</a>
+            <a href="suggestions.html">Suggest</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" id="authLink">Login</a>
+            <div class="settings-menu-container">
+              <a href="settings.html" class="settings-menu-trigger" aria-expanded="false">
+                Settings ▾
+              </a>
+              <div class="settings-dropdown">
+                <div class="settings-group">
+                  <div class="settings-label">Theme</div>
+                  <div class="theme-options">
+                    <button
+                      class="theme-btn-small"
+                      data-theme="light"
+                      title="Light Mode"
+                    >
+                      <i class="fas fa-sun"></i>
+                    </button>
+                    <button
+                      class="theme-btn-small"
+                      data-theme="dark"
+                      title="Dark Mode"
+                    >
+                      <i class="fas fa-moon"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nav>
         </div>
+      </header>
 
-        <nav class="dropdown-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="more.html">Places</a>
-          <a href="suggestions.html">Suggest</a>
-          <a href="contact.html">Contact</a>
-          <a href="#" class="settings-link" onclick="event.preventDefault(); document.getElementById('settingsModal').classList.remove('hidden');">Settings</a>
-        </nav>
+      <div class="settings-modal hidden" id="thankYouModal">
+        <div class="settings-content text-center">
+          <button
+            class="settings-close close-thank-you"
+            aria-label="Close modal"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="thank-you-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>Thank You!</h3>
+          <p class="muted mb-24">
+            Your suggestion has been received. We appreciate your contribution
+            to ExploreNaija.
+          </p>
+          <button class="btn close-thank-you">Close</button>
+        </div>
       </div>
-    </header>
 
-    <div class="settings-modal hidden" id="settingsModal">
-      <div class="settings-content">
-        <button class="settings-close" aria-label="Close settings">✕</button>
-        <h3>Settings</h3>
-        <div class="settings-item">
-          <label>Theme</label>
-          <div class="theme-buttons">
-            <button class="theme-btn light-theme-btn" data-theme="light">☀️ Light</button>
-            <button class="theme-btn dark-theme-btn" data-theme="dark">🌙 Dark</button>
+      <main>
+        <section class="section container">
+          <div class="section-header">
+            <h1>Suggest a Destination</h1>
+            <p class="lead">
+              Help us uncover Nigeria's hidden gems. If you know a spot that
+              deserves to be seen, let us know!
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3>What we're looking for</h3>
+              <p class="muted">
+                We love places that tell a story. Whether it's a popular
+                landmark or a quiet village stream.
+              </p>
+
+              <ul class="about-list mt-24">
+                <li>
+                  <span><i class="fas fa-check"></i></span>
+                  <span
+                    >Scenic natural landscapes (waterfalls, hills,
+                    beaches).</span
+                  >
+                </li>
+                <li>
+                  <span><i class="fas fa-check"></i></span>
+                  <span>Historical and cultural heritage sites.</span>
+                </li>
+                <li>
+                  <span><i class="fas fa-check"></i></span>
+                  <span>Safe and accessible locations for tourists.</span>
+                </li>
+                <li>
+                  <span><i class="fas fa-check"></i></span>
+                  <span>Clear location details so others can find it.</span>
+                </li>
+              </ul>
+
+              <div class="info-box">
+                <h4>Did you know?</h4>
+                <p class="muted">
+                  Over 40% of our listed locations came from community
+                  suggestions just like yours.
+                </p>
+              </div>
+            </div>
+
+            <form id="suggestionsForm" class="contact-card form">
+              <div class="form-group">
+                <label class="form-label">Your Name (Optional)</label>
+                <input
+                  class="input"
+                  type="text"
+                  name="name"
+                  placeholder="e.g. Gideon Attamah"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Your Email (Optional)</label>
+                <input
+                  class="input"
+                  type="email"
+                  name="email"
+                  placeholder="e.g. GideonAttamah@gmail.com"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Place Name</label>
+                <input
+                  class="input"
+                  type="text"
+                  name="placeName"
+                  placeholder="e.g. Awhum Waterfall"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <input
+                  class="input"
+                  type="text"
+                  name="location"
+                  placeholder="e.g. Enugu State"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Why should we visit?</label>
+                <textarea
+                  name="suggestion"
+                  class="input"
+                  placeholder="Tell us about the highlights, history, or best time to visit..."
+                  required
+                ></textarea>
+              </div>
+              <button class="btn" type="submit">Submit Suggestion</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            &copy; <span id="year">2025</span> ExploreNaija
+          </div>
+          <div class="footer-links">
+            <a class="btn muted-btn" href="index.html">Home</a>
           </div>
         </div>
-      </div>
+      </footer>
     </div>
 
-    <main>
-      <section class="section container">
-        <h1>Suggest a Place</h1>
-        <p class="muted">Know a place that should be on ExploreNaija? Tell us about it and we'll review submissions regularly.</p>
-
-        <form id="suggestionsForm" class="form suggestions-form">
-          <input class="input" type="text" name="name" placeholder="Your name (optional)" />
-          <input class="input" type="email" name="email" placeholder="Your email (optional)" />
-          <input class="input" type="text" name="placeName" placeholder="Place name" required />
-          <input class="input" type="text" name="location" placeholder="Location (City, State)" required />
-          <textarea name="suggestion" placeholder="Tell us about the place (why it should be listed, highlights)" required></textarea>
-          <button class="btn" type="submit">Send Suggestion</button>
-        </form>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">&copy; <span id="year">2025</span> ExploreNaija</div>
-        <div class="footer-links"><a class="btn muted-btn" href="index.html">Home</a></div>
-      </div>
-    </footer>
-  </div>
-
-  <script src="js/main.js"></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
