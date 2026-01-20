@@ -4,7 +4,7 @@
   "description": "Static front-end with a small Express API for ExploreNaija",
   "license": "MIT",
   "author": "chinecherem",
-  "type": "commonjs",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -12,9 +12,13 @@
   },
   "dependencies": {
     "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
     "express": "^4.22.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.4",
+    "nodemailer": "^7.0.12",
     "unsplash-js": "^7.0.0",
     "uuid": "^9.0.0"
   },
