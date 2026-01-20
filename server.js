@@ -6,7 +6,7 @@ import http from "http";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
 import dotenv from "dotenv";
-import { createApi } from "unsplash-js";
+// import { createApi } from "unsplash-js";
 import mongoose from "mongoose";
 import urlModule from "url";
 import { fileURLToPath } from "url";
