@@ -1,78 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About — ExploreNaija</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div class="site">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
-        
-        <div class="header-right">
-          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About — ExploreNaija</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="site">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="logo">🌍 <span>ExploreNaija</span></a>
+
+          <div class="header-right">
+            <button
+              class="nav-toggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+          </div>
+
+          <nav class="dropdown-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="more.html">Places</a>
+            <a href="suggestions.html">Suggest</a>
+            <a href="contact.html">Contact</a>
+            <a
+              href="#"
+              class="settings-link"
+              onclick="
+                event.preventDefault();
+                document
+                  .getElementById('settingsModal')
+                  .classList.remove('hidden');
+              "
+              >Settings</a
+            >
+          </nav>
         </div>
+      </header>
 
-        <nav class="dropdown-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="more.html">Places</a>
-          <a href="suggestions.html">Suggest</a>
-          <a href="contact.html">Contact</a>
-          <a href="#" class="settings-link" onclick="event.preventDefault(); document.getElementById('settingsModal').classList.remove('hidden');">Settings</a>
-        </nav>
-      </div>
-    </header>
-
-    <div class="settings-modal hidden" id="settingsModal">
-      <div class="settings-content">
-        <button class="settings-close" aria-label="Close settings">✕</button>
-        <h3>Settings</h3>
-        <div class="settings-item">
-          <label>Theme</label>
-          <div class="theme-buttons">
-            <button class="theme-btn light-theme-btn" data-theme="light">☀️ Light</button>
-            <button class="theme-btn dark-theme-btn" data-theme="dark">🌙 Dark</button>
+      <div class="settings-modal hidden" id="settingsModal">
+        <div class="settings-content">
+          <button class="settings-close" aria-label="Close settings">✕</button>
+          <h3>Settings</h3>
+          <div class="settings-item">
+            <label>Theme</label>
+            <div class="theme-buttons">
+              <button class="theme-btn light-theme-btn" data-theme="light">
+                ☀️ Light
+              </button>
+              <button class="theme-btn dark-theme-btn" data-theme="dark">
+                🌙 Dark
+              </button>
+            </div>
           </div>
         </div>
       </div>
+
+      <main class="container">
+        <section class="about-hero">
+          <h1>Redefining Tourism in Nigeria</h1>
+          <p class="lead">
+            We are on a mission to digitize and showcase the rich cultural
+            heritage and natural wonders of Nigeria to the world. ExploreNaija
+            is your gateway to the unseen beauty of the Giant of Africa.
+          </p>
+        </section>
+
+        <section class="about-grid">
+          <div class="about-text">
+            <h2>Our Story</h2>
+            <p class="muted">
+              ExploreNaija was born out of a simple observation: Nigeria is
+              blessed with incredible landscapes, from the savannahs of the
+              north to the mangroves of the south, yet these treasures remain
+              largely undiscovered by the global community.
+            </p>
+            <p class="muted mt-4">
+              What started as a passion project to document local hiking trails
+              has evolved into Nigeria's premier digital tourism platform. We
+              believe that travel is not just about seeing new places, but about
+              understanding the stories, the people, and the history behind
+              them.
+            </p>
+            <p class="muted mt-4">
+              Our platform bridges the information gap by providing high-quality
+              imagery, detailed guides, and real-time information to help
+              travelers plan their perfect Nigerian adventure with confidence
+              and ease.
+            </p>
+          </div>
+          <div class="about-image">
+            <img
+              src="/images/zuma.jpg"
+              alt="Zuma Rock"
+              class="about-image-img primary"
+            />
+          </div>
+        </section>
+
+        <section class="values-section">
+          <h2 class="values-title">Core Values</h2>
+          <div class="highlights">
+            <div class="col">
+              <h3>🌍 Authenticity</h3>
+              <p class="muted">
+                We are committed to showcasing the real Nigeria. Our content is
+                verified, accurate, and respectful of local cultures and
+                traditions.
+              </p>
+            </div>
+            <div class="col">
+              <h3>📸 Quality</h3>
+              <p class="muted">
+                We believe in the power of visuals. We strive to provide
+                high-resolution galleries that truly capture the essence of each
+                destination.
+              </p>
+            </div>
+            <div class="col">
+              <h3>🤝 Community</h3>
+              <p class="muted">
+                Tourism is built on people. We foster a community of explorers
+                who share experiences, tips, and reviews to help others.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="about-grid">
+          <div class="about-image">
+            <img
+              src="/images/lekki-cc.jpg"
+              alt="Lekki Conservation Centre"
+              class="about-image-img secondary"
+            />
+          </div>
+          <div class="about-text">
+            <h2>Why Explore With Us?</h2>
+            <p class="muted">
+              Planning a trip in Nigeria can be daunting due to fragmented
+              information. ExploreNaija solves this by serving as a one-stop
+              repository for all things tourism.
+            </p>
+            <ul class="about-list">
+              <li>
+                <span>✓</span>
+                <span>Curated list of top-rated destinations.</span>
+              </li>
+              <li>
+                <span>✓</span>
+                <span>Up-to-date location and safety information.</span>
+              </li>
+              <li>
+                <span>✓</span>
+                <span>Direct feedback channels for travelers.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="founder-card">
+          <!-- Placeholder image that generates initials if file is missing -->
+          <img
+            src="/images/founder.jpg"
+            alt="Attamah Gideon Chinecherem"
+            class="founder-img"
+            onerror="
+              this.src =
+                'https://ui-avatars.com/api/?name=Gideon+Chinecherem&background=0b6b4f&color=fff&size=200'
+            "
+          />
+          <div class="founder-content">
+            <h4 class="founder-role">Meet the Founder</h4>
+            <h2 class="founder-name">Attamah Gideon Chinecherem</h2>
+            <p class="muted">
+              Hello! I'm Gideon, the CEO and Founder of ExploreNaija. As a
+              software engineer and travel enthusiast, I realized that
+              technology could play a pivotal role in revitalizing Nigeria's
+              tourism sector.
+            </p>
+            <p class="muted mt-4">
+              I built ExploreNaija with a singular vision: to create a platform
+              where the beauty of our nation is accessible to everyone,
+              everywhere. Whether you are a local looking for a weekend getaway
+              or an international tourist planning your first visit,
+              ExploreNaija is built for you.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            &copy; <span id="year">2025</span> ExploreNaija
+          </div>
+          <div class="footer-links">
+            <a class="btn muted-btn" href="index.html">Home</a>
+          </div>
+        </div>
+      </footer>
     </div>
 
-    <main>
-      <section class="section container">
-        <h1>About ExploreNaija</h1>
-        <p class="lead">ExploreNaija is a curated guide to Nigeria's most interesting travel destinations — from well-known landmarks to hidden local gems. Our goal is to help travellers discover, plan and enjoy memorable trips across Nigeria.</p>
-
-        <h2>Our Mission</h2>
-        <p class="muted">We aim to make local travel information accessible, accurate and useful. We combine community suggestions, visitor reviews and practical tips to create helpful listings for every traveller.</p>
-
-        <h2>What We Do</h2>
-        <ul class="about-list">
-          <li><strong>Curated listings:</strong> Hand-picked attractions with descriptions and ratings.</li>
-          <li><strong>Local insights:</strong> Tips and recommendations collected from residents and travellers.</li>
-          <li><strong>Travel planning:</strong> Search, save, and compare places to build your itinerary.</li>
-        </ul>
-
-        <h2>Team</h2>
-        <p class="muted">ExploreNaija is a student-built project maintained as a portfolio demonstration. Contributors are listed here as part of the project attribution and learning record.</p>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">&copy; <span id="year">2025</span> ExploreNaija</div>
-        <div class="footer-links"><a class="btn muted-btn" href="index.html">Home</a></div>
-      </div>
-    </footer>
-  </div>
-
-  <script src="js/main.js"></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
